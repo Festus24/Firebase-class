@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h1>Total Mart</h1>
+  <button onclick="signG()">Sign in with google</button>
+  <button onclick="git()">Sign in with github</button>
+</body>
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, GithubAuthProvider } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyAn5D66eAyBxXkPx3WmrdGg8cpfFvt-7S0",
+    authDomain: "total-mart-c113c.firebaseapp.com",
+    projectId: "total-mart-c113c",
+    storageBucket: "total-mart-c113c.firebasestorage.app",
+    messagingSenderId: "186363579882",
+    appId: "1:186363579882:web:e2cac213ff4630bbf3f693"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const provider = new GoogleAuthProvider();
+  const gitProvider = new GithubAuthProvider();
+
+  const signG = () => {
+    signInWithPopup(auth, provider)
+    .then((result)=>{
+        const user = result.user
+        console.log(user);
+    })
+    
+    .catch((error) => {
+    const errorCode = error.code;
+    const errorMessage = error.message;
+    console.log(errorCode)
+    console.error(errorMessage)
+    })
+  }
+  const git = () =>{
+    signInWithPopup(auth, gitProvider)
+    .then((result)=>{
+        const user = result.user
+        console.log(user);
+    })
+    .catch((error) => {
+    const errorCode = error.code;
+    const errorMessage = error.message;
+    console.log(errorCode)
+    console.error(errorMessage)
+
+    })
+  }
+  window.signG = signG
+  window.git = git
+</script>
+</html>
